@@ -42,11 +42,32 @@ git push -u origin main
 
 ## Deployment recommendation
 
-For a public demonstration, deploy the repository with Binder or Streamlit
-Community Cloud. Binder is the simplest option for a notebook demo; Streamlit
-is better for an interactive user-facing application.
+The repository now includes a local Docker deployment with a Streamlit interface.
+The container loads a saved model and does not require the multi-gigabyte
+`train.csv` file.
 
-The current project is a notebook, not a production web application. A
-production deployment should first export a trained model and create a small
-Streamlit app or API that loads that model. This avoids retraining and loading
-the multi-gigabyte source file on every request.
+### Build and run locally
+
+```powershell
+cd C:\Users\ADMIN\Desktop\OT-project
+docker compose up --build
+```
+
+Open `http://localhost:8501`.
+
+The Docker image uses the committed `model_bundle.joblib`. To regenerate that
+artifact from the local `train.csv`, run:
+
+```powershell
+python .\export_model.py
+```
+
+To stop:
+
+```powershell
+docker compose down
+```
+
+For a public cloud demonstration, a Streamlit application can later be deployed
+to Hugging Face Spaces or Streamlit Community Cloud. That is optional and
+requires cloud hosting.
