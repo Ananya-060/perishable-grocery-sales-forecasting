@@ -3,6 +3,17 @@
 Forecasts perishable grocery sales with LightGBM, Optuna, and MAPIE conformal
 prediction.
 
+## Dataset
+
+Uses the **Corporación Favorita Grocery Sales Forecasting** dataset from Kaggle.
+
+- `train.csv` — daily sales records
+- `items.csv` — item families, classes, and the `perishable` flag
+- `stores.csv` — store location, type, and cluster information
+
+The notebook reads the first 500,000 rows of `train.csv` and filters the records
+to perishable items.
+
 ## Verified results
 
 The notebook was executed from a clean kernel:
