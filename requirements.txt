@@ -1,0 +1,9 @@
+pandas
+numpy
+lightgbm
+optuna
+mapie
+matplotlib
+scikit-learn
+nbconvert
+ipykernel
